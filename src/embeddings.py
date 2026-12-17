@@ -3,6 +3,7 @@ from typing import List
 from langchain_core.documents import Document
 from langchain_mistralai import MistralAIEmbeddings
 
+from config.settings import EMBEDDING_MODEL
 from src.logger import logger
 
 class EmbeddingGenerator:
@@ -10,7 +11,7 @@ class EmbeddingGenerator:
 
     def __init__(self):
         self.embedding_model = MistralAIEmbeddings(
-            model = "mistral-embed "
+            model=EMBEDDING_MODEL
         )
 
         logger.info("Mistral Embedding Model Initialized ")

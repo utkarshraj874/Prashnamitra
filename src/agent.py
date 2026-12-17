@@ -1,22 +1,16 @@
-import ast
 import re
-from typing import Literal, TypedDict
+from typing import TypedDict
 
 from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, StateGraph
 
-from config.prompts import (
-    STUDY_GUIDE_PROMPT,
-    SUMMARY_PROMPT,
-    QUESTION_GENERATION_PROMPT,
-)
 from src.llm import LLMManager
 from src.mcp_server import safe_calculate
 from src.rag import RAGpipeline
 
 
 class AgentState(TypedDict):
-    messages: list[str]
+    messages: list[dict[str, str]]
     query: str
     documents: list
     tool_result: str

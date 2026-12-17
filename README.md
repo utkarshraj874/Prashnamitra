@@ -65,16 +65,50 @@ python -m venv .venv
 # or source venv/bin/activate  # Linux/macOS
 
 pip install -r requirements.txt
+cd frontend
+npm install
+cd ..
 ```
 
 Create a `.env` file:
 
 ```env
 GROQ_API_KEY=your_groq_key
+MISTRAL_API_KEY=your_mistral_key
 DATABASE_URL=postgresql://postgres:password@localhost:5432/documind
 ```
 
-Run the application:
+The Mistral key is used to create document embeddings. Set a Groq or Mistral key for chat generation.
+
+## 🖥️ Run the React app
+
+Start the API in one terminal:
+
+```bash
+uvicorn api:app --reload --port 8001
+```
+
+Start the React development server in another terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Open the Vite URL shown in the terminal (usually `http://localhost:5173`). The React interface supports PDF uploads, document questions, summaries, study guides, generated questions, and calculations. Conversation history in this interface is stored in the browser.
+
+For a single-server deployment, build the React app and run the API:
+
+```bash
+cd frontend
+npm run build
+cd ..
+uvicorn api:app --host 0.0.0.0 --port 8000
+```
+
+Then open `http://localhost:8000`. Docker builds and serves both parts on port 8000.
+
+The original Streamlit interface remains available with:
 
 ```bash
 streamlit run app.py
@@ -88,7 +122,10 @@ streamlit run app.py
 User
   |
   v
-Streamlit UI
+React UI / Streamlit UI
+  |
+  v
+FastAPI (React) / Streamlit
   |
   v
 LangGraph Agent / Router
